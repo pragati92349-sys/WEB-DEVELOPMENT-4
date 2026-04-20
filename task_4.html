@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Portfolio</title>
+
+<style>
+/* ===== GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  transition: 0.4s;
+}
+
+/* DARK MODE */
+body.dark {
+  background: #0f172a;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+nav h1 {
+  font-size: 22px;
+}
+
+nav button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 20px;
+}
+
+/* GLASS CARD */
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  margin: 10px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* PROJECT GRID */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+}
+
+/* CONTACT FORM */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  background: #ff7eb3;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* TODO */
+.todo input {
+  width: 70%;
+}
+.todo button {
+  width: 25%;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  padding: 10px;
+  margin: 5px 0;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+}
+
+.product {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* FILTER BAR */
+.filters {
+  margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  nav {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>My Portfolio</h1>
+  <button onclick="toggleMode()">🌙 Toggle</button>
+</nav>
+
+<!-- ABOUT -->
+<section>
+  <h2>About Me</h2>
+  <div class="card">
+    <p>Hello  I'm Pragati Kumari passionate as a WEB DEVELOPER, GRAPHIC DESIGNER, FULL STACK DEVELOPER, JAVA DEVELOPER, PHP DEVELOPER, STUDENT with a strong interest in front-end technologies,back-end technologies. An initiative-taking and meticulous B.Tech student with a solid foundation in programming. Enthusiastic about learning innovative technologies and solving real-wodd problems. Proficient is learing like PYTHON, JAVA, C++,Data Structure & algorithm, DBMS, MySQL,Graphic Designing. I'm dedicated to creating visually appealing and functional websites, solving complex problems through code, crafting engaing digital experience. Looking for an  opportunity to contribute to a dynamic organisation and grow as a   software professional..</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card">Portfolio Website</div>
+    <div class="card">To-Do App</div>
+    <div class="card">Product Filter UI</div>
+  </div>
+</section>
+
+<!-- TODO APP -->
+<section class="todo">
+  <h2>To-Do App</h2>
+  <input id="taskInput" placeholder="Enter task">
+  <button onclick="addTask()">Add</button>
+  <ul id="taskList"></ul>
+</section>
+
+<!-- PRODUCT PAGE -->
+<section>
+  <h2>Products</h2>
+
+  <div class="filters">
+    <select id="categoryFilter" onchange="filterProducts()">
+      <option value="all">All</option>
+      <option value="tech">Tech</option>
+      <option value="fashion">Fashion</option>
+    </select>
+
+    <select onchange="sortProducts(this.value)">
+      <option value="">Sort</option>
+      <option value="price">Price</option>
+      <option value="rating">Rating</option>
+    </select>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact</h2>
+  <div class="card">
+    <input placeholder="Name">
+    <input placeholder="Email">
+    <textarea placeholder="Message"></textarea>
+    <button onclick="alert('Message Sent!')">Send</button>
+  </div>
+</section>
+
+<script>
+/* DARK MODE */
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+/* ===== TODO APP ===== */
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function renderTasks(){
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
+  tasks.forEach((task, index)=>{
+    let li = document.createElement("li");
+    li.innerHTML = `${task} <button onclick="deleteTask(${index})">X</button>`;
+    list.appendChild(li);
+  });
+}
+
+function addTask(){
+  let input = document.getElementById("taskInput");
+  if(input.value){
+    tasks.push(input.value);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    input.value="";
+    renderTasks();
+  }
+}
+
+function deleteTask(i){
+  tasks.splice(i,1);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTasks();
+}
+
+renderTasks();
+
+/* ===== PRODUCTS ===== */
+let products = [
+  {name:"Laptop", category:"tech", price:800, rating:4.5},
+  {name:"Phone", category:"tech", price:500, rating:4.2},
+  {name:"Shirt", category:"fashion", price:40, rating:3.9},
+  {name:"Shoes", category:"fashion", price:60, rating:4.3}
+];
+
+function displayProducts(items){
+  let container = document.getElementById("productList");
+  container.innerHTML = "";
+  items.forEach(p=>{
+    let div = document.createElement("div");
+    div.className="product";
+    div.innerHTML = `
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+      <p>⭐ ${p.rating}</p>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function filterProducts(){
+  let category = document.getElementById("categoryFilter").value;
+  let filtered = category === "all" ? products : products.filter(p=>p.category===category);
+  displayProducts(filtered);
+}
+
+function sortProducts(type){
+  let sorted = [...products];
+  if(type==="price"){
+    sorted.sort((a,b)=>a.price-b.price);
+  } else if(type==="rating"){
+    sorted.sort((a,b)=>b.rating-a.rating);
+  }
+  displayProducts(sorted);
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
